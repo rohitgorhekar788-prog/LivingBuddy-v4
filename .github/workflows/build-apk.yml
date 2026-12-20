@@ -1,9 +1,6 @@
-cd "C:\Users\rohit\OneDrive\Desktop\LivingBuddy(2)"
-
-@'
 name: Build APK
 
-on:
+'on':
   push:
     branches:
       - main
@@ -14,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout Code
+      - name: Checkout
         uses: actions/checkout@v4
 
       - name: Setup Java
@@ -23,12 +20,11 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Setup Android SDK
+      - name: Setup Android
         uses: android-actions/setup-android@v3
 
       - name: Install SDK
-        run: |
-          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -44,9 +40,3 @@ jobs:
           name: LivingBuddy-v4-APK
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
-'@ | Set-Content ".github\workflows\build-apk.yml" -Encoding UTF8
-
-git add .github/workflows/build-apk.yml
-git commit -m "Fix GitHub Actions APK workflow"
-git push origin main
-git status
