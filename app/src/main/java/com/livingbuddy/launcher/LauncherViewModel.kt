@@ -51,7 +51,7 @@ class LauncherViewModel(app: Application) : AndroidViewModel(app) {
         speaker.onViseme = { id, v -> world.find(id)?.let { it.viseme = v; it.visemeT = System.currentTimeMillis() } }
     }
 
-    fun setHomeVisible(v: Boolean) {
+    fun updateHomeVisible(v: Boolean) {
         homeVisible = v
         if (!v) speaker.stop()
     }

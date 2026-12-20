@@ -48,7 +48,7 @@ class LauncherActivity : ComponentActivity() {
                         onCopy = {
                             val cm = getSystemService(ClipboardManager::class.java)
                             cm?.setPrimaryClip(ClipData.newPlainText("Living Buddy log", trace))
-                            Toast.makeText(this, "Log copy झाला", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(this, "Log copy à¤à¤¾à¤²à¤¾", Toast.LENGTH_SHORT).show()
                         },
                         onShare = {
                             val i = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, trace)
@@ -77,11 +77,11 @@ class LauncherActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         vm.refreshApps()
-        vm.setHomeVisible(true)      // buddies appear / resume
+        vm.updateHomeVisible(true)      // buddies appear / resume
     }
 
     override fun onPause() {
-        vm.setHomeVisible(false)     // buddies disappear, render loop stops, speech stops
+        vm.updateHomeVisible(false)     // buddies disappear, render loop stops, speech stops
         super.onPause()
     }
 }
